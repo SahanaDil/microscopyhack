@@ -31,6 +31,10 @@ _pasted_verify.txt
 *.pptx~
 Challenge_2_4_Presentation.pptx
 make_challenge_pptx.py
+docs/Challenge_2_4_Summary.md
+**/SahanaDil_MLM3_chat_export/**
+*chat_export*
+*chat_transcript*
 
 autoscientist_run.json
 tem_copilot_sft.csv
