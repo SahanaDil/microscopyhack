@@ -21,11 +21,11 @@
 
 ---
 
-## Challenge source (organizers)
+## Challenge source
 
 Official starter kit: [christophys/MLM3_Challenges](https://github.com/christophys/MLM3_Challenges)
 
-| Level | Scope (organizers) | Starter path |
+| Level | Scope | Starter path |
 |-------|--------------------|--------------|
 | **L1** | Projection system (diffraction / intermediate / projector lenses, image deflectors; 18 params) | [`titan_column_L1`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L1) |
 | **L2** | L1 + objective, C3, mini-condenser, beam deflectors (33 params) | [`titan_column_L2`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L2) |
@@ -106,7 +106,7 @@ Practice: L1 seeds 1–10 mean total ≈ **0.449**; Seed 9 accepted at **0.554**
 
 ## CLI usage
 
-Graded (organizers start the column-oracle server):
+Graded (column-oracle server already running):
 
 ```bash
 cd titan_column_L1 # or titan_column_L2 / titan_column_L3
