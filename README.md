@@ -42,9 +42,23 @@ The **factory blueprint** gives where every lens and deflector *should* be. Insi
 
 Allowed actions: set lenses and deflectors, insert a gold cross-grating “ruler,” call `acquire` for noisy camera images. The blind acceptance gate must **never** use hidden ground truth.
 
+## Method in plain language
+
+High-level loop in `solve.py`:
+
+1. **Put a known ruler under the beam** — a gold cross-grating. Clear photos of that pattern reveal how much the column *magnifies* and *rotates* the image; blurry or noisy shots get thrown out.
+2. **Start from the factory blueprint, then nudge** — each hidden knob is written as “how many steps away from nominal,” so the fit stays on a fair scale instead of mixing millimeters with unitless gains.
+3. **Fit in two passes**
+   - **Pass 1:** match where the beam lands on the camera and how the image rotates (easier, more stable).
+   - **Pass 2:** bring magnification back in to pin down lens strengths and heights.
+4. **Adapt the measurement to the level** — L1 can lock mag + rotation together. On L2/L3 the upper lenses often wipe out the grating pattern, so the fit leans on camera-spot measurements and only uses stronger grating shots when contrast survives. L3 also uses a shorter menu of settings so the clock does not run out.
+5. **Report a guess and a safety margin** — each parameter gets a value plus an uncertainty band, tagged well / coarse / not. If the fit looks wild (huge steps from nominal), or the 45-minute timer fires, fall back to the public factory design rather than ship a confident wrong answer.
+
+Solver entrypoints: `titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_column_L3/solve.py` (same logic, level branching).
+
 ## Method (technical)
 
-Solver paths: `titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_column_L3/solve.py`. Goal: reconstruct hidden as-built optical-column parameters and calibrated uncertainty intervals inside the **3,000-acquisition** budget with **zero runtime access to hidden ground truth** (`truth()` unused by the acceptance gate).
+Goal: reconstruct hidden as-built optical-column parameters and calibrated uncertainty intervals inside the **3,000-acquisition** budget with **zero runtime access to hidden ground truth** (`truth()` unused by the acceptance gate).
 
 1. **Spatial quality gate** — Acquire cross-grating images; extract `log_mag` and rotation via spatial normalized cross-correlation (NCC); drop low-contrast / non-finite reads.
 2. **Prior-normalized z-space** — Parameters are fit as
