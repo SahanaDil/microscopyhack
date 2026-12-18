@@ -3,6 +3,18 @@
 **Team:** SahanaDil  
 **Entered Levels:** `L1`, `L2`, `L3`
 
+## Challenge source (organizers)
+
+Official starter kit: [christophys/MLM3_Challenges](https://github.com/christophys/MLM3_Challenges)
+
+| Level | Scope (organizers) | Starter path |
+|-------|--------------------|--------------|
+| **L1** | Projection system (diffraction / intermediate / projector lenses, image deflectors; 18 params) | [`titan_column_L1`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L1) |
+| **L2** | L1 + objective, C3, mini-condenser, beam deflectors (33 params) | [`titan_column_L2`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L2) |
+| **L3** | Whole column + C2-aperture height and lens hysteresis (52 params) | [`titan_column_L3`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L3) |
+
+This repo is our **SahanaDil** submission: filled-in `solve.py` for each level above, plus practice scores and showcase docs.
+
 ## Overview
 
 Our solver (`titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_column_L3/solve.py`) reconstructs hidden as-built optical-column parameters and calibrated uncertainty intervals inside the **3,000-acquisition** budget with **zero runtime access to hidden ground truth** (`truth()` is never used by the acceptance gate).
