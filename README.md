@@ -170,7 +170,9 @@ Key takeaway: runs that hit **max|z| = 6** never ACCEPT; staying below 6 is wher
 
 ### AutoScientist (Tiny) - TEM alignment copilot
 
-Small diagnostic copilot fine-tuned on 1000 Challenge-2.4 SFT pairs (gate rules, max|z|, L1 vs L2/L3, wall-clock).
+**What AutoScientist is:** a product in [Adaption Labs](https://adaptionlabs.ai/) that takes a prompt/completion dataset and automatically fine-tunes a compact open-weight language model (picks a training recipe, runs supervised fine-tuning, reports a win-rate against the base model). **Tiny** means the run is constrained to small models (here under ~10B parameters) so the result stays cheap to serve.
+
+**What this run is for:** a showcase diagnostic chat helper for Challenge 2.4 failure modes - **not** part of graded `solve.py`. Training data: 1000 SFT pairs covering gate rules, $\max|z|$, L1 vs L2/L3 measurement choices, and wall-clock fallbacks.
 
 | Field | Value |
 |-------|-------|
