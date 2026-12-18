@@ -1,12 +1,12 @@
-# Challenge 2.4: Reverse Engineering a 300 keV TEM Column  
+﻿# Challenge 2.4: Reverse Engineering a 300 keV TEM Column 
 ### (“Reverse Engineering a Microscope”)
 
 <p align="center">
-  <img src="docs/microscope_digital_twin.png" alt="300 keV TEM digital twin — L1 Seed 3" width="920"/>
+ <img src="docs/microscope_digital_twin.png" alt="300 keV TEM digital twin - L1 Seed 3" width="920"/>
 </p>
 
 <p align="center">
-  <em>Digital twin snapshot — column schematic · cross-grating acquire · fit vs truth (L1 Seed 3, total 0.415)</em>
+ <em>Digital twin snapshot - column schematic · cross-grating acquire · fit vs truth (L1 Seed 3, total 0.415)</em>
 </p>
 
 ---
@@ -37,25 +37,25 @@ Filled-in `solve.py` for each level above, plus practice scores and showcase doc
 
 A 300 keV transmission electron microscope (TEM) is like a giant upside-down flashlight: instead of light, electrons pass through a stack of magnetic lenses and steering coils onto a camera.
 
-The **factory blueprint** gives where every lens and deflector *should* be. Inside the sealed simulated column, manufacturing defects slightly shift, twist, or weaken those parts — with **no direct view** of the interior.
+The **factory blueprint** gives where every lens and deflector *should* be. Inside the sealed simulated column, manufacturing defects slightly shift, twist, or weaken those parts - with **no direct view** of the interior.
 
 **Task:** `solve.py` turns control knobs, takes up to **3,000** test images, and reports for every hidden part:
 
-1. A best-guess number (position / width / strength), and  
+1. A best-guess number (position / width / strength), and 
 2. A confidence label (`well` / `coarse` / `not` identifiable).
 
 ### The three difficulty levels (L1, L2, L3)
 
 Each level unlocks more hidden parts of the microscope from the bottom up:
 
-- **Level 1 (L1 — 18 hidden parameters):** Only the bottom magnifying lenses (the projection system) and bottom image steering coils are slightly off.
-- **Level 2 (L2 — 33 hidden parameters):** Everything in L1 plus the main objective lens (right next to the sample) and the upper condenser lenses and beam steering coils are off.
-- **Level 3 (L3 — 52 hidden parameters):** The entire microscope column from top to bottom is off — including the top aperture height and hysteresis (a “memory effect” where a magnet stays slightly stronger after powering up than after powering down).
+- **Level 1 (L1 - 18 hidden parameters):** Only the bottom magnifying lenses (the projection system) and bottom image steering coils are slightly off.
+- **Level 2 (L2 - 33 hidden parameters):** Everything in L1 plus the main objective lens (right next to the sample) and the upper condenser lenses and beam steering coils are off.
+- **Level 3 (L3 - 52 hidden parameters):** The entire microscope column from top to bottom is off - including the top aperture height and hysteresis (a “memory effect” where a magnet stays slightly stronger after powering up than after powering down).
 
 **Scoring (secret seeds after the hackathon):**
 
-- **Accuracy (~60%)** — distance from each estimate to the true value.  
-- **Interval score (~40%)** — submitted uncertainty (±σ). Narrow bars help only when the truth falls inside them; overconfident wrong intervals lose points.  
+- **Accuracy (~60%)** - distance from each estimate to the true value. 
+- **Interval score (~40%)** - submitted uncertainty (±σ). Narrow bars help only when the truth falls inside them; overconfident wrong intervals lose points. 
 - Labels checked against what is physically knowable (Cramér–Rao / identifiability).
 
 Allowed actions: set lenses and deflectors, insert a gold cross-grating “ruler,” call `acquire` for noisy camera images. The blind acceptance gate must **never** use hidden ground truth.
@@ -64,13 +64,13 @@ Allowed actions: set lenses and deflectors, insert a gold cross-grating “ruler
 
 High-level loop in `solve.py`:
 
-1. **Put a known ruler under the beam** — a gold cross-grating. Clear photos of that pattern reveal how much the column *magnifies* and *rotates* the image; blurry or noisy shots get thrown out.
-2. **Start from the factory blueprint, then nudge** — each hidden knob is written as “how many steps away from nominal,” so the fit stays on a fair scale instead of mixing millimeters with unitless gains.
+1. **Put a known ruler under the beam** - a gold cross-grating. Clear photos of that pattern reveal how much the column *magnifies* and *rotates* the image; blurry or noisy shots get thrown out.
+2. **Start from the factory blueprint, then nudge** - each hidden knob is written as “how many steps away from nominal,” so the fit stays on a fair scale instead of mixing millimeters with unitless gains.
 3. **Fit in two passes**
-   - **Pass 1:** match where the beam lands on the camera and how the image rotates (easier, more stable).
-   - **Pass 2:** bring magnification back in to pin down lens strengths and heights.
-4. **Adapt the measurement to the level** — L1 can lock mag + rotation together. On L2/L3 the upper lenses often wipe out the grating pattern, so the fit leans on camera-spot measurements and only uses stronger grating shots when contrast survives. L3 also uses a shorter menu of settings so the clock does not run out.
-5. **Report a guess and a safety margin** — each parameter gets a value plus an uncertainty band, tagged well / coarse / not. If the fit looks wild (huge steps from nominal), or the 45-minute timer fires, fall back to the public factory design rather than ship a confident wrong answer.
+ - **Pass 1:** match where the beam lands on the camera and how the image rotates (easier, more stable).
+ - **Pass 2:** bring magnification back in to pin down lens strengths and heights.
+4. **Adapt the measurement to the level** - L1 can lock mag + rotation together. On L2/L3 the upper lenses often wipe out the grating pattern, so the fit leans on camera-spot measurements and only uses stronger grating shots when contrast survives. L3 also uses a shorter menu of settings so the clock does not run out.
+5. **Report a guess and a safety margin** - each parameter gets a value plus an uncertainty band, tagged well / coarse / not. If the fit looks wild (huge steps from nominal), or the 45-minute timer fires, fall back to the public factory design rather than ship a confident wrong answer.
 
 Solver entrypoints: `titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_column_L3/solve.py` (same logic, level branching).
 
@@ -78,21 +78,21 @@ Solver entrypoints: `titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `tit
 
 Goal: reconstruct hidden as-built optical-column parameters and calibrated uncertainty intervals inside the **3,000-acquisition** budget with **zero runtime access to hidden ground truth** (`truth()` unused by the acceptance gate).
 
-1. **Spatial quality gate** — Acquire cross-grating images; extract `log_mag` and rotation via spatial normalized cross-correlation (NCC); drop low-contrast / non-finite reads.
-2. **Prior-normalized z-space** — Parameters are fit as
-   $$z = \frac{\theta - \theta_{\mathrm{nom}}}{\sigma_{\mathrm{prior}}}$$
-   with fixed absolute finite-difference Jacobian steps $h = 10^{-3}$.
+1. **Spatial quality gate** - Acquire cross-grating images; extract `log_mag` and rotation via spatial normalized cross-correlation (NCC); drop low-contrast / non-finite reads.
+2. **Prior-normalized z-space** - Parameters are fit as
+ $$z = \frac{\theta - \theta_{\mathrm{nom}}}{\sigma_{\mathrm{prior}}}$$
+ with fixed absolute finite-difference Jacobian steps $h = 10^{-3}$.
 3. **Two-stage damped Gauss–Newton**
-   - **Stage 1:** Camera / rotation observables (bypass non-convex caustic ridges).
-   - **Stage 2:** Re-introduce magnification (`log_mag` + empirical `c_mag` offset) to lock gains and axial positions.
+ - **Stage 1:** Camera / rotation observables (bypass non-convex caustic ridges).
+ - **Stage 2:** Re-introduce magnification (`log_mag` + empirical `c_mag` offset) to lock gains and axial positions.
 4. **Level-aware measurement**
-   - **L1:** Joint mag+rot lock only.
-   - **L2 / L3:** Cam-only centroids when condenser misalignment kills grating contrast; stronger grating shots (0.5 s, binning 4) when contrast survives. L3 design capped to **50** settings.
+ - **L1:** Joint mag+rot lock only.
+ - **L2 / L3:** Cam-only centroids when condenser misalignment kills grating contrast; stronger grating shots (0.5 s, binning 4) when contrast survives. L3 design capped to **50** settings.
 5. **Honest uncertainty & safety**
-   - Posterior from Fisher $(J^{\top}J + I)^{-1}$, scaled by $\max(1, \chi^2_{\nu})$.
-   - Identifiability labels (spec): `well` if $\sigma/\sigma_{\mathrm{prior}} < 0.10$, `coarse` if $< 0.50$, else `not`.
-   - Reported $\sigma$ floored at $0.40\,\sigma_{\mathrm{prior}}$ for interval robustness.
-   - Blind fallback to the public nominal design if `cost/set`, $\max|z|$, or the **45-minute** wall-clock guard (`FIT_WALL_S = 2700`) triggers.
+ - Posterior from Fisher $(J^{\top}J + I)^{-1}$, scaled by $\max(1, \chi^2_{\nu})$.
+ - Identifiability labels (spec): `well` if $\sigma/\sigma_{\mathrm{prior}} < 0.10$, `coarse` if $< 0.50$, else `not`.
+ - Reported $\sigma$ floored at $0.40\,\sigma_{\mathrm{prior}}$ for interval robustness.
+ - Blind fallback to the public nominal design if `cost/set`, $\max|z|$, or the **45-minute** wall-clock guard (`FIT_WALL_S = 2700`) triggers.
 
 ## Benchmark summary (Seed 3)
 
@@ -109,7 +109,7 @@ Practice: L1 seeds 1–10 mean total ≈ **0.449**; Seed 9 accepted at **0.554**
 Graded (organizers start the column-oracle server):
 
 ```bash
-cd titan_column_L1    # or titan_column_L2 / titan_column_L3
+cd titan_column_L1 # or titan_column_L2 / titan_column_L3
 python solve.py --level L1 --seed <secret> --url http://127.0.0.1:8790 --out L1_<secret>.json --team "SahanaDil"
 ```
 
@@ -122,25 +122,25 @@ cd ..
 python -m mlm3.column_oracle.score L1_3.json
 ```
 
-The three `solve.py` copies are kept in sync (same solver + level branching). Optional Streamlit wrapper: `streamlit run app.py` (presentation only — **not** used by grading). Hosted deploys auto-hide **Run calibration** when `mlm3` is missing or `READ_ONLY=1`.
+The three `solve.py` copies are kept in sync (same solver + level branching). Optional Streamlit wrapper: `streamlit run app.py` (presentation only - **not** used by grading). Hosted deploys auto-hide **Run calibration** when `mlm3` is missing or `READ_ONLY=1`.
 
 ## Local Streamlit dashboard
 
 ```bash
-streamlit run app.py   # http://localhost:8501
+streamlit run app.py # http://localhost:8501
 ```
 
 Verified against disk (**18/18** exact match on `adaption_logs.csv` ↔ `L1_3.json`). Screenshots from the local run:
 
-**L1 Seed 3 — dashboard overview (ACCEPT 0.415)**
+**L1 Seed 3 - dashboard overview (ACCEPT 0.415)**
 
 ![Streamlit L1 overview](docs/streamlit_l1_overview.jpg)
 
-**L1 Seed 3 — Scores & budget**
+**L1 Seed 3 - Scores & budget**
 
 ![Streamlit Scores & budget](docs/streamlit_scores_budget.png)
 
-**L3 Seed 3 — Digital twin tab (WALLCLOCK_NOMINAL 0.425)**
+**L3 Seed 3 - Digital twin tab (WALLCLOCK_NOMINAL 0.425)**
 
 ![Streamlit L3 digital twin](docs/streamlit_l3_digital_twin.png)
 
@@ -150,7 +150,7 @@ Verified against disk (**18/18** exact match on `adaption_logs.csv` ↔ `L1_3.js
 
 ## Adaption Labs (showcase only)
 
-**Not used by grading** — no Adaption calls inside `solve.py`.
+**Not used by grading** - no Adaption calls inside `solve.py`.
 
 ### Visualize
 
@@ -168,7 +168,7 @@ Key takeaway: runs that hit **max|z| = 6** never ACCEPT; staying below 6 is wher
 
 ![Usable settings vs score](docs/adaption_usable_vs_score.png)
 
-### AutoScientist (Tiny) — TEM alignment copilot
+### AutoScientist (Tiny) - TEM alignment copilot
 
 Small diagnostic copilot fine-tuned on 1000 Challenge-2.4 SFT pairs (gate rules, max|z|, L1 vs L2/L3, wall-clock).
 
@@ -192,3 +192,4 @@ Small diagnostic copilot fine-tuned on 1000 Challenge-2.4 SFT pairs (gate rules,
 | `app.py` | Optional read-only / local dashboard |
 | `docs/streamlit_*` | Local Streamlit screenshots |
 | `docs/adaption_*.png` | Adaption Visualize charts |
+
