@@ -98,7 +98,11 @@ streamlit run app.py   # http://localhost:8501
 
 Verified against disk (**18/18** exact match on `adaption_logs.csv` ↔ `L1_3.json`). Screenshots from the local run:
 
-**L1 Seed 3 — Scores & budget (ACCEPT 0.415)**
+**L1 Seed 3 — dashboard overview (ACCEPT 0.415)**
+
+![Streamlit L1 overview](docs/streamlit_l1_overview.jpg)
+
+**L1 Seed 3 — Scores & budget**
 
 ![Streamlit Scores & budget](docs/streamlit_scores_budget.png)
 
@@ -154,7 +158,7 @@ Fine-tuned a small diagnostic copilot on 1000 Challenge-2.4 SFT pairs (gate rule
 | `L{1,2,3}_3.json` | Seed-3 practice submissions (dashboard) |
 | `adaption_logs.csv` | Verified run log (18/18 disk match) |
 | `app.py` | Optional read-only / local dashboard |
-| `docs/streamlit_*.png` | Local Streamlit screenshots |
+| `docs/streamlit_*` | Local Streamlit screenshots |
 | `docs/adaption_*.png` | Adaption Visualize charts |
 
 **Team repo:** https://github.com/SahanaDil/microscopyhack (private until judging).
