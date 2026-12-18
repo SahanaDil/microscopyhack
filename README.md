@@ -1,4 +1,4 @@
-# Challenge 2.4: Reverse Engineering a 300 keV TEM Column
+# Challenge 2.4: Reverse Engineering a 300 keV TEM Column (“Reverse Engineering a Microscope”)
 
 **Team:** SahanaDil  
 **Entered Levels:** `L1`, `L2`, `L3`
@@ -26,13 +26,13 @@ The **factory blueprint** gives where every lens and deflector *should* be. Insi
 1. A best-guess number (position / width / strength), and  
 2. A confidence label (`well` / `coarse` / `not` identifiable).
 
-**Levels unlock more of the column (bottom → top):**
+### The three difficulty levels (L1, L2, L3)
 
-| Level | In plain terms | Hidden params |
-|-------|----------------|---------------:|
-| **L1** | Bottom magnifying lenses + image steering | 18 |
-| **L2** | L1 + objective near the sample + upper condensers / beam steering | 33 |
-| **L3** | Whole column, including top aperture height and magnetic “memory” (hysteresis) | 52 |
+Each level unlocks more hidden parts of the microscope from the bottom up:
+
+- **Level 1 (L1 — 18 hidden parameters):** Only the bottom magnifying lenses (the projection system) and bottom image steering coils are slightly off.
+- **Level 2 (L2 — 33 hidden parameters):** Everything in L1 plus the main objective lens (right next to the sample) and the upper condenser lenses and beam steering coils are off.
+- **Level 3 (L3 — 52 hidden parameters):** The entire microscope column from top to bottom is off — including the top aperture height and hysteresis (a “memory effect” where a magnet stays slightly stronger after powering up than after powering down).
 
 **Scoring (secret seeds after the hackathon):**
 
