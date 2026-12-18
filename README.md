@@ -17,7 +17,7 @@
 | **Entered levels** | `L1` · `L2` · `L3` |
 | **Event** | [ML Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) · Dec 15–17, 2026 |
 | **Seed 3 totals** | L1 **0.415** ACCEPT · L2 **0.438** · L3 **0.425** |
-| **Repo** | [SahanaDil/microscopyhack](https://github.com/SahanaDil/microscopyhack) *(private)* |
+| **Repo** | [SahanaDil/microscopyhack](https://github.com/SahanaDil/microscopyhack) |
 
 ---
 
