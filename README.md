@@ -1,7 +1,25 @@
-# Challenge 2.4: Reverse Engineering a 300 keV TEM Column (“Reverse Engineering a Microscope”)
+# Challenge 2.4: Reverse Engineering a 300 keV TEM Column  
+### (“Reverse Engineering a Microscope”)
 
-**Team:** SahanaDil  
-**Entered Levels:** `L1`, `L2`, `L3`
+<p align="center">
+  <img src="docs/microscope_digital_twin.png" alt="300 keV TEM digital twin — L1 Seed 3" width="920"/>
+</p>
+
+<p align="center">
+  <em>Digital twin snapshot — column schematic · cross-grating acquire · fit vs truth (L1 Seed 3, total 0.415)</em>
+</p>
+
+---
+
+| | |
+|:--|:--|
+| **Team** | [SahanaDil](https://github.com/SahanaDil) |
+| **Entered levels** | `L1` · `L2` · `L3` |
+| **Event** | [ML Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) · Dec 15–17, 2026 |
+| **Seed 3 totals** | L1 **0.415** ACCEPT · L2 **0.438** · L3 **0.425** |
+| **Repo** | [SahanaDil/microscopyhack](https://github.com/SahanaDil/microscopyhack) *(private)* |
+
+---
 
 ## Challenge source (organizers)
 
@@ -13,7 +31,7 @@ Official starter kit: [christophys/MLM3_Challenges](https://github.com/christoph
 | **L2** | L1 + objective, C3, mini-condenser, beam deflectors (33 params) | [`titan_column_L2`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L2) |
 | **L3** | Whole column + C2-aperture height and lens hysteresis (52 params) | [`titan_column_L3`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L3) |
 
-**SahanaDil** submission to [Machine Learning for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) (Dec 15–17, 2026): filled-in `solve.py` for each level above, plus practice scores and showcase docs.
+Filled-in `solve.py` for each level above, plus practice scores and showcase docs.
 
 ## In plain language
 
@@ -126,9 +144,7 @@ Verified against disk (**18/18** exact match on `adaption_logs.csv` ↔ `L1_3.js
 
 ![Streamlit L3 digital twin](docs/streamlit_l3_digital_twin.png)
 
-**Pipeline figures** (also shown inside the Digital twin tab):
-
-![Digital twin schematic](docs/microscope_digital_twin.png)
+**Seed 3 fit trajectory**
 
 ![Seed 3 trajectory](docs/fig1_seed3_trajectory.png)
 
@@ -176,5 +192,3 @@ Small diagnostic copilot fine-tuned on 1000 Challenge-2.4 SFT pairs (gate rules,
 | `app.py` | Optional read-only / local dashboard |
 | `docs/streamlit_*` | Local Streamlit screenshots |
 | `docs/adaption_*.png` | Adaption Visualize charts |
-
-**Team repo:** https://github.com/SahanaDil/microscopyhack (private until judging).
