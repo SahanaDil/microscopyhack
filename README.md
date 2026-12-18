@@ -47,7 +47,9 @@ Allowed actions: set lenses and deflectors, insert a gold cross-grating “ruler
 Solver paths: `titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_column_L3/solve.py`. Goal: reconstruct hidden as-built optical-column parameters and calibrated uncertainty intervals inside the **3,000-acquisition** budget with **zero runtime access to hidden ground truth** (`truth()` unused by the acceptance gate).
 
 1. **Spatial quality gate** — Acquire cross-grating images; extract `log_mag` and rotation via spatial normalized cross-correlation (NCC); drop low-contrast / non-finite reads.
-2. **Prior-normalized z-space** — Parameters are fit as \(z = (\theta - \theta_{\mathrm{nom}}) / \sigma_{\mathrm{prior}}\) with fixed absolute finite-difference Jacobian steps (\(h = 10^{-3}\)).
+2. **Prior-normalized z-space** — Parameters are fit as
+   $$z = \frac{\theta - \theta_{\mathrm{nom}}}{\sigma_{\mathrm{prior}}}$$
+   with fixed absolute finite-difference Jacobian steps $h = 10^{-3}$.
 3. **Two-stage damped Gauss–Newton**
    - **Stage 1:** Camera / rotation observables (bypass non-convex caustic ridges).
    - **Stage 2:** Re-introduce magnification (`log_mag` + empirical `c_mag` offset) to lock gains and axial positions.
@@ -55,10 +57,10 @@ Solver paths: `titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_col
    - **L1:** Joint mag+rot lock only.
    - **L2 / L3:** Cam-only centroids when condenser misalignment kills grating contrast; stronger grating shots (0.5 s, binning 4) when contrast survives. L3 design capped to **50** settings.
 5. **Honest uncertainty & safety**
-   - Posterior from Fisher \((J^\top J + I)^{-1}\), scaled by \(\max(1, \chi^2_\nu)\).
-   - Identifiability labels (spec): `well` if \(\sigma/\sigma_{\mathrm{prior}} < 0.10\), `coarse` if \(< 0.50\), else `not`.
-   - Reported \(\sigma\) floored at \(0.40\,\sigma_{\mathrm{prior}}\) for interval robustness.
-   - Blind fallback to the public nominal design if `cost/set`, `max|z|`, or the **45-minute** wall-clock guard (`FIT_WALL_S = 2700`) triggers.
+   - Posterior from Fisher $(J^{\top}J + I)^{-1}$, scaled by $\max(1, \chi^2_{\nu})$.
+   - Identifiability labels (spec): `well` if $\sigma/\sigma_{\mathrm{prior}} < 0.10$, `coarse` if $< 0.50$, else `not`.
+   - Reported $\sigma$ floored at $0.40\,\sigma_{\mathrm{prior}}$ for interval robustness.
+   - Blind fallback to the public nominal design if `cost/set`, $\max|z|$, or the **45-minute** wall-clock guard (`FIT_WALL_S = 2700`) triggers.
 
 ## Benchmark summary (Seed 3)
 
