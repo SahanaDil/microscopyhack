@@ -112,6 +112,10 @@ Goal: reconstruct hidden as-built optical-column parameters and calibrated uncer
 
 Practice: L1 seeds 1–10 mean total ≈ **0.449**; Seed 9 accepted at **0.554**.
 
+## Environment
+
+Graded path runs on **CPU**: **Python 3.12**, **numpy/scipy**, and the organizers’ **EDMORE / emtwin** column oracle (`tem_twin3.column_oracle`). No GPU, no JAX, and no network calls inside `solve.py` at evaluation time. Clone [EDMORE](https://github.com/ben-mengz/EDMORE) beside this repo (or set `$EDMORE`) and `pip install -r requirements.txt` as in the [official setup](https://github.com/christophys/MLM3_Challenges#setting-up).
+
 ## CLI usage
 
 Graded (column-oracle server already running):
