@@ -38,11 +38,11 @@ Filled-in `solve.py` for each level above, plus practice scores and showcase doc
 A 300 keV transmission electron microscope (TEM) is like a giant upside-down flashlight: instead of light, electrons pass through a stack of magnetic lenses and steering coils onto a camera.
 
 <p align="center">
-  <img src="docs/Er-c-titan-80-300.jpg" alt="FEI Titan 80-300 TEM at ER-C Jülich" width="420"/>
+  <img src="docs/TITAN.jpg" alt="FEI Titan3 G2 60-300 TEM (ASTEM)" width="360"/>
 </p>
 
 <p align="center">
-  <sub>Example of a real Titan 80-300 class TEM (ER-C, Jülich). Photo: <a href="https://commons.wikimedia.org/wiki/File:Er-c-titan-80-300.jpg">Jem-4000ex</a> / Wikimedia Commons (public domain). Challenge 2.4 uses a simulated column of this class, not this photo.</sub>
+  <sub>Example of a real Titan-class TEM (FEI Titan³ G2 60-300 / ASTEM). Photo: <a href="https://commons.wikimedia.org/wiki/File:TITAN.jpg">Alice im Miniland</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Challenge 2.4 uses a simulated column of this class, not this photo.</sub>
 </p>
 
 The **factory blueprint** gives where every lens and deflector *should* be. Inside the sealed simulated column, manufacturing defects slightly shift, twist, or weaken those parts - with **no direct view** of the interior.
