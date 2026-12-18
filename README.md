@@ -13,18 +13,18 @@ Official starter kit: [christophys/MLM3_Challenges](https://github.com/christoph
 | **L2** | L1 + objective, C3, mini-condenser, beam deflectors (33 params) | [`titan_column_L2`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L2) |
 | **L3** | Whole column + C2-aperture height and lens hysteresis (52 params) | [`titan_column_L3`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L3) |
 
-This repo is our **SahanaDil** submission to [Machine Learning for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) (Dec 15–17, 2026): filled-in `solve.py` for each level above, plus practice scores and showcase docs.
+**SahanaDil** submission to [Machine Learning for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) (Dec 15–17, 2026): filled-in `solve.py` for each level above, plus practice scores and showcase docs.
 
 ## In plain language
 
-A 300 keV transmission electron microscope (TEM) is like a giant upside-down flashlight: instead of light, it shoots electrons through a stack of magnetic lenses and steering coils onto a camera.
+A 300 keV transmission electron microscope (TEM) is like a giant upside-down flashlight: instead of light, electrons pass through a stack of magnetic lenses and steering coils onto a camera.
 
-You are given the **factory blueprint** (where every lens and deflector *should* be). Inside the sealed simulated column, manufacturing defects have slightly shifted, twisted, or weakened those parts — and you **cannot open the column** to look.
+The **factory blueprint** gives where every lens and deflector *should* be. Inside the sealed simulated column, manufacturing defects slightly shift, twist, or weaken those parts — with **no direct view** of the interior.
 
-**Your job:** write `solve.py` that turns control knobs, takes up to **3,000** test images, and reports for every hidden part:
+**Task:** `solve.py` turns control knobs, takes up to **3,000** test images, and reports for every hidden part:
 
 1. A best-guess number (position / width / strength), and  
-2. How sure you are (`well` / `coarse` / `not` identifiable).
+2. A confidence label (`well` / `coarse` / `not` identifiable).
 
 **Levels unlock more of the column (bottom → top):**
 
@@ -34,17 +34,17 @@ You are given the **factory blueprint** (where every lens and deflector *should*
 | **L2** | L1 + objective near the sample + upper condensers / beam steering | 33 |
 | **L3** | Whole column, including top aperture height and magnetic “memory” (hysteresis) | 52 |
 
-**How scoring works (after the hackathon, on secret seeds):**
+**Scoring (secret seeds after the hackathon):**
 
-- **Accuracy (~60%)** — how close each guess is to the true value.  
-- **Interval score (~40%)** — you also submit an uncertainty (±σ). Narrow bars only help if the truth actually lands inside them; overconfident wrong intervals are punished.  
-- Labels are checked against what is physically knowable (Cramér–Rao / identifiability).
+- **Accuracy (~60%)** — distance from each estimate to the true value.  
+- **Interval score (~40%)** — submitted uncertainty (±σ). Narrow bars help only when the truth falls inside them; overconfident wrong intervals lose points.  
+- Labels checked against what is physically knowable (Cramér–Rao / identifiability).
 
-Your code may set lenses and deflectors, insert a gold cross-grating “ruler,” and call `acquire` for noisy camera images — but it must **never** peek at hidden ground truth during the blind acceptance gate.
+Allowed actions: set lenses and deflectors, insert a gold cross-grating “ruler,” call `acquire` for noisy camera images. The blind acceptance gate must **never** use hidden ground truth.
 
-## Our method (technical)
+## Method (technical)
 
-Our solver (`titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_column_L3/solve.py`) reconstructs hidden as-built optical-column parameters and calibrated uncertainty intervals inside the **3,000-acquisition** budget with **zero runtime access to hidden ground truth** (`truth()` is never used by the acceptance gate).
+Solver paths: `titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_column_L3/solve.py`. Goal: reconstruct hidden as-built optical-column parameters and calibrated uncertainty intervals inside the **3,000-acquisition** budget with **zero runtime access to hidden ground truth** (`truth()` unused by the acceptance gate).
 
 1. **Spatial quality gate** — Acquire cross-grating images; extract `log_mag` and rotation via spatial normalized cross-correlation (NCC); drop low-contrast / non-finite reads.
 2. **Prior-normalized z-space** — Parameters are fit as \(z = (\theta - \theta_{\mathrm{nom}}) / \sigma_{\mathrm{prior}}\) with fixed absolute finite-difference Jacobian steps (\(h = 10^{-3}\)).
@@ -122,7 +122,7 @@ Verified against disk (**18/18** exact match on `adaption_logs.csv` ↔ `L1_3.js
 
 ### Visualize
 
-Uploaded `adaption_logs.csv` to [Adaption Visualize](https://adaptionlabs.ai/app) for failure-mode exploration.
+`adaption_logs.csv` in [Adaption Visualize](https://adaptionlabs.ai/app) for failure-mode exploration.
 
 Key takeaway: runs that hit **max|z| = 6** never ACCEPT; staying below 6 is where ACCEPT appears.
 
@@ -138,7 +138,7 @@ Key takeaway: runs that hit **max|z| = 6** never ACCEPT; staying below 6 is wher
 
 ### AutoScientist (Tiny) — TEM alignment copilot
 
-Fine-tuned a small diagnostic copilot on 1000 Challenge-2.4 SFT pairs (gate rules, max|z|, L1 vs L2/L3, wall-clock).
+Small diagnostic copilot fine-tuned on 1000 Challenge-2.4 SFT pairs (gate rules, max|z|, L1 vs L2/L3, wall-clock).
 
 | Field | Value |
 |-------|-------|
