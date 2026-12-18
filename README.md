@@ -13,9 +13,36 @@ Official starter kit: [christophys/MLM3_Challenges](https://github.com/christoph
 | **L2** | L1 + objective, C3, mini-condenser, beam deflectors (33 params) | [`titan_column_L2`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L2) |
 | **L3** | Whole column + C2-aperture height and lens hysteresis (52 params) | [`titan_column_L3`](https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L3) |
 
-This repo is our **SahanaDil** submission: filled-in `solve.py` for each level above, plus practice scores and showcase docs.
+This repo is our **SahanaDil** submission to [Machine Learning for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) (Dec 15–17, 2026): filled-in `solve.py` for each level above, plus practice scores and showcase docs.
 
-## Overview
+## In plain language
+
+A 300 keV transmission electron microscope (TEM) is like a giant upside-down flashlight: instead of light, it shoots electrons through a stack of magnetic lenses and steering coils onto a camera.
+
+You are given the **factory blueprint** (where every lens and deflector *should* be). Inside the sealed simulated column, manufacturing defects have slightly shifted, twisted, or weakened those parts — and you **cannot open the column** to look.
+
+**Your job:** write `solve.py` that turns control knobs, takes up to **3,000** test images, and reports for every hidden part:
+
+1. A best-guess number (position / width / strength), and  
+2. How sure you are (`well` / `coarse` / `not` identifiable).
+
+**Levels unlock more of the column (bottom → top):**
+
+| Level | In plain terms | Hidden params |
+|-------|----------------|---------------:|
+| **L1** | Bottom magnifying lenses + image steering | 18 |
+| **L2** | L1 + objective near the sample + upper condensers / beam steering | 33 |
+| **L3** | Whole column, including top aperture height and magnetic “memory” (hysteresis) | 52 |
+
+**How scoring works (after the hackathon, on secret seeds):**
+
+- **Accuracy (~60%)** — how close each guess is to the true value.  
+- **Interval score (~40%)** — you also submit an uncertainty (±σ). Narrow bars only help if the truth actually lands inside them; overconfident wrong intervals are punished.  
+- Labels are checked against what is physically knowable (Cramér–Rao / identifiability).
+
+Your code may set lenses and deflectors, insert a gold cross-grating “ruler,” and call `acquire` for noisy camera images — but it must **never** peek at hidden ground truth during the blind acceptance gate.
+
+## Our method (technical)
 
 Our solver (`titan_column_L1/solve.py`, `titan_column_L2/solve.py`, `titan_column_L3/solve.py`) reconstructs hidden as-built optical-column parameters and calibrated uncertainty intervals inside the **3,000-acquisition** budget with **zero runtime access to hidden ground truth** (`truth()` is never used by the acceptance gate).
 
